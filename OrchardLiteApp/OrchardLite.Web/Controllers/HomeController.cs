@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -64,7 +64,7 @@ namespace OrchardLite.Web.Controllers
                                 AuthorId = reader.GetInt32("AuthorId"),
                                 PublishedDate = reader.GetDateTime("PublishedDate"),
                                 ViewCount = reader.GetInt32("ViewCount"),
-                                IsPublished = reader.GetBoolean("IsPublished"),
+                                IsPublished = reader.GetBoolean(reader.GetOrdinal("IsPublished")),
                                 CreatedDate = reader.GetDateTime("CreatedDate")
                             });
                         }
@@ -128,7 +128,7 @@ namespace OrchardLite.Web.Controllers
                                 AuthorId = reader.GetInt32("AuthorId"),
                                 PublishedDate = reader.GetDateTime("PublishedDate"),
                                 ViewCount = reader.GetInt32("ViewCount"),
-                                IsPublished = reader.GetBoolean("IsPublished"),
+                                IsPublished = reader.GetBoolean(reader.GetOrdinal("IsPublished")),
                                 CreatedDate = reader.GetDateTime("CreatedDate")
                             });
                         }
